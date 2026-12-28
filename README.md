@@ -81,26 +81,24 @@ The tests use mocked UI APIs and do not launch Dota or modify real bindings.
 
 ### Repository layout
 
-```text
-show-mmr/
-├── manifest.json              Minify mod manifest (must stay at root)
-├── notes.md                   Mod description shown by Minify (root)
-├── xml.json                   XML patch instructions read by Minify (root)
-├── script.py                  Minify pre-build hook (root)
-├── script_after_decompile.py  Settings and MMR-tab hook (root)
-├── files/                     Static files copied into Dota
-├── files_uncompiled/          Panorama sources compiled by Minify
-├── resources/
-│   ├── menu.xml               Settings section injected into Dota's settings
-│   └── strings.json           Localization for settings and the MMR tab
-├── docs/                      Guides and design notes
-├── tests/                     Regression tests
-├── tools/                     Optional helper scripts
-├── README.md
-└── LICENSE
-```
+Minify expects the root files and the `files/` and `files_uncompiled/` trees in their current places; keep them there when copying the mod folder.
 
-Minify expects the root files and the `files/` and `files_uncompiled/` folders in their current places; keep them there when copying the mod folder.
+| Path | Description |
+| --- | --- |
+| `docs/` | Project documentation: `how-it-works.md` (capture, storage, and interface design), `development.md` (test workflow), `dev-logs.md` (optional log collector), and `open-questions.md` (live-test notes and open questions). |
+| `files/scripts/` | Game files copied into Dota unchanged: `custom_net_tables.txt` declares the mod's net tables, and `vscripts/core/coreinit.lua` contains the Lua storage, capture, and reconciliation logic. |
+| `files_uncompiled/panorama/scripts/` | Panorama JavaScript sources compiled by Minify: dashboard capture and the last-match badge (`base`, `last_match`), profile scanning and the MMR tab (`profile`, `profile_days`, `profile_nav`, `profile_tab`), settings (`settings`), and read-only diagnostics (`match_probe`, `battle_stats`). |
+| `resources/` | Build resources used by `script_after_decompile.py`: `menu.xml` defines the Settings > Show MMR section, and `strings.json` contains translations for all Dota 2 languages. |
+| `tests/` | Local regression tests: `panorama.js` checks Panorama scripts with mocked UI APIs, `storage.py` and `flow.py` check Lua storage and the Panorama-to-Lua flow, `settings.py` checks the Minify hook and localization, `dev_logs.py` checks the optional log collector, and `cleanup.ps1` checks the cleanup script without running it. |
+| `tools/` | Optional helper scripts: `clear_show_mmr_data.ps1` backs up and removes saved mod bindings, and `collect_dev_logs.py` with `install_dev_log_collector.ps1` installs the separate diagnostic log collector. |
+| `.gitignore` | Git ignore rules for Python caches and OS metadata. |
+| `LICENSE` | MIT license text. |
+| `README.md` | English and Russian documentation for users and developers. |
+| `manifest.json` | Minify mod manifest: load order, minimum Minify version, conflicts, and settings metadata. |
+| `notes.md` | Multilingual mod description shown in Minify. |
+| `script.py` | Minify pre-build hook that writes the detected Steam installation path to `scripts/show_mmr_paths.txt`. |
+| `script_after_decompile.py` | Minify hook that adds the localized Show MMR settings section and the profile MMR tab to Dota's decompiled layouts. |
+| `xml.json` | Minify XML patch rules that attach the mod's scripts, bootstrap panels, and onload hooks to Dota layout files. |
 
 ### Credits and license
 
@@ -187,26 +185,24 @@ python -B tests/dev_logs.py
 
 ### Структура репозитория
 
-```text
-show-mmr/
-├── manifest.json              манифест мода Minify (должен оставаться в корне)
-├── notes.md                   описание мода в Minify (корень)
-├── xml.json                   инструкции XML-патча для Minify (корень)
-├── script.py                  хук Minify перед сборкой (корень)
-├── script_after_decompile.py  хук настроек и вкладки MMR (корень)
-├── files/                     статические файлы, копируемые в Dota
-├── files_uncompiled/          исходники Panorama, собираемые Minify
-├── resources/
-│   ├── menu.xml               секция настроек, встраиваемая в настройки Dota
-│   └── strings.json           переводы настроек и вкладки MMR
-├── docs/                      руководства и заметки о design
-├── tests/                     регрессионные тесты
-├── tools/                     дополнительные вспомогательные скрипты
-├── README.md
-└── LICENSE
-```
+Minify ожидает корневые файлы и деревья `files/` и `files_uncompiled/` именно на этих местах; не перемещай их при копировании папки мода.
 
-Minify ожидает корневые файлы и папки `files/` и `files_uncompiled/` именно на этих местах; не перемещай их при копировании папки мода.
+| Путь | Описание |
+| --- | --- |
+| `docs/` | Документация проекта: `how-it-works.md` (принцип записи, хранения и интерфейса), `development.md` (как запускать тесты), `dev-logs.md` (необязательный сборщик логов) и `open-questions.md` (заметки live-проверок и открытые вопросы). |
+| `files/scripts/` | Игровые файлы, копируемые в Dota без изменений: `custom_net_tables.txt` объявляет сетевые таблицы мода, а `vscripts/core/coreinit.lua` содержит Lua-логику хранения, записи и сверки MMR. |
+| `files_uncompiled/panorama/scripts/` | Исходники Panorama JavaScript, компилируемые Minify: захват на главной и значок последнего матча (`base`, `last_match`), сканирование профиля и вкладка MMR (`profile`, `profile_days`, `profile_nav`, `profile_tab`), настройки (`settings`) и read-only диагностика (`match_probe`, `battle_stats`). |
+| `resources/` | Ресурсы сборки для `script_after_decompile.py`: `menu.xml` задаёт секцию «Настройки > Show MMR», а `strings.json` содержит переводы для всех языков Dota 2. |
+| `tests/` | Локальные регрессионные тесты: `panorama.js` проверяет скрипты Panorama с имитацией API интерфейса, `storage.py` и `flow.py` — Lua-хранилище и цепочку Panorama-to-Lua, `settings.py` — хук Minify и локализацию, `dev_logs.py` — необязательный сборщик логов, а `cleanup.ps1` проверяет скрипт очистки без его запуска. |
+| `tools/` | Дополнительные вспомогательные скрипты: `clear_show_mmr_data.ps1` делает резервную копию и удаляет сохранённые привязки мода, а `collect_dev_logs.py` и `install_dev_log_collector.ps1` устанавливают отдельный диагностический сборщик логов. |
+| `.gitignore` | Правила Git для кэша Python и служебных файлов ОС. |
+| `LICENSE` | Текст лицензии MIT. |
+| `README.md` | Документация для пользователей и разработчиков на английском и русском языках. |
+| `manifest.json` | Манифест мода Minify: порядок загрузки, минимальная версия Minify, конфликты и метаданные настроек. |
+| `notes.md` | Многоязычное описание мода, показываемое в Minify. |
+| `script.py` | Хук Minify перед сборкой: записывает найденный путь установки Steam в `scripts/show_mmr_paths.txt`. |
+| `script_after_decompile.py` | Хук Minify после декомпиляции: добавляет локализованную секцию настроек Show MMR и вкладку MMR в профиль в декомпилированные layout-файлы Dota. |
+| `xml.json` | Правила XML-патча Minify, подключающие скрипты, bootstrap-панели и onload-хуки мода к layout-файлам Dota. |
 
 ### Благодарности и лицензия
 
