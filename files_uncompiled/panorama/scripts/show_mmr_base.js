@@ -264,7 +264,9 @@ var ShowMMR_WatchDashboard = function () {
 			}
 		}
 		if (!startupGrace && idle && data.historyReady && !data.storageBlocked && !ShowMMR_PendingLocked(data.pending)) {
-			if (data.WasIdle === false) {
+			// Dashboard labels and event tabs can make idle flicker without a game; only a
+			// real departure from the dashboard arms a fresh post-game capture.
+			if (data.WasIdle === false && data.ExpectResultAfter) {
 				data.CaptureRequested = true;
 				data.CaptureAttempts = 0;
 			}

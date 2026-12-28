@@ -65,9 +65,10 @@ button label (the side panel can be closed), with no in-game, connecting,
 disconnect, abandon, safe-leave, or reconnect flags. Matchmaking (FindingMatch)
 still counts as idle for an already-open capture, but a refresh never opens the
 profile while searching and entering a queue is not a capture trigger. A watcher
-requests profile capture after returning to idle from a non-idle state (such as
-after a game); throttled requests are retained until baseline acknowledgement,
-not merely until opening history.
+requests profile capture after an idle return only when leaving the dashboard
+marked a game result as expected (`ExpectResultAfter`), so Play label changes or
+event-tab navigation cannot arm a popup; throttled requests are retained until
+baseline acknowledgement, not merely until opening history.
 An interrupted owned page releases the active attempt. Retries have a five-second
 minimum interval and a three-attempt budget; post-game idle returns, rating updates,
 manual refresh, and re-enabling auto capture reset the budget. Old timeout callbacks

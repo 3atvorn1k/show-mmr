@@ -1008,6 +1008,7 @@ now = 1798250253000;
 mmr = '5321';
 snapshot(20, {}, '123456789', {phase: 1, mmr: 5281, previous: 1798241774,
     at: 1798246883, match_id: '0', started: 0, reason: 0});
+data.ExpectResultAfter = Math.floor(now / 1000) - 120;
 const retryRow = {isRanked: true, epoch: 1798246981, finished: true, outcome: 1};
 context.ShowMMR_WatchDashboard();
 assert.equal(data.CaptureRequested, true, 'opening history is not a save acknowledgement');
@@ -1220,6 +1221,29 @@ playClasses.delete('FindingMatch');
 context.ShowMMR_WatchDashboard();
 assert.equal(data.Refreshing, true, 'pending capture resumes only after matchmaking ends');
 assert.equal(events.slice(queueEvents).some(([name]) => name === 'DOTAShowLocalProfileHeroStatsPage'), true);
+// Browsing event tabs changes the dashboard Play label (Play Now / Play Dota) without a game.
+data.Refreshing = false;
+data.CaptureRequested = false;
+data.CaptureAttempts = 0;
+data.ExpectResultAfter = 0;
+data.LastRefreshAt = 0;
+data.WasIdle = true;
+playClasses.clear();
+let dashboardLabel = 'Play Now';
+const eventTabLocalize = $.Localize;
+$.Localize = (text, panel) => text === '#dota_play' ? 'Play Dota' :
+    text === '{s:play_button_label}' ? dashboardLabel : eventTabLocalize(text, panel);
+const eventTabEvents = events.length;
+context.ShowMMR_WatchDashboard();
+assert.equal(data.WasIdle, false, 'event page label is not treated as idle');
+dashboardLabel = 'Play Dota';
+context.ShowMMR_WatchDashboard();
+assert.equal(data.WasIdle, true, 'leaving the event page returns to idle');
+assert.equal(data.CaptureRequested, false, 'tab switching must not arm capture without a game');
+assert.equal(data.Refreshing, false, 'tab switching must not open match history');
+assert.equal(events.length, eventTabEvents, 'event tabs must not navigate to the profile');
+$.Localize = eventTabLocalize;
+playClasses.add('PlayButtonStartsSearching');
 // Returning from an actual game still arms automatic capture.
 data.Refreshing = false;
 data.CaptureRequested = false;
