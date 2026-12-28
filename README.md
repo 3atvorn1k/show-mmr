@@ -25,6 +25,14 @@ Show MMR is a Dota 2 mod for [Minify](https://github.com/dota2modmanager/dota2-m
 
 - Dota 2 with Dota 2 Workshop Tools installed (Minify compiles the Panorama files with them).
 - Minify 2.0.0 or newer; this version is built for Minify 2.0.2.
+- Show MMR enabled in Minify, patched, and Dota launched through Minify (see [Installation](#installation)).
+- To record MMR, play ranked matches; after a match the mod briefly opens your match history while you are idle on the dashboard. The first match on a new account only sets the starting baseline.
+
+### Warnings
+
+- This mod modifies Dota UI files through Minify and includes Lua and Panorama scripts that hook game screens and events. Use at your own risk; not affiliated with Valve.
+- The mod only records and displays MMR without changing it. Data stays local in Dota's key-binding settings (`JOY1`-`JOY32`, controller slot 3); no network requests. Reset statistics in Settings > Show MMR.
+- May conflict with other mods that change the same UI files. Valve can change the dashboard at any time; if MMR cannot be read, the normal UI is left alone.
 
 ### Installation
 
@@ -130,6 +138,14 @@ Show MMR — мод для Dota 2 под [Minify](https://github.com/dota2modman
 
 - Dota 2 с установленными Dota 2 Workshop Tools (Minify компилирует с их помощью файлы Panorama).
 - Minify 2.0.0 или новее; эта версия собрана для Minify 2.0.2.
+- Show MMR включён и пропатчен в Minify, а Dota запускается через Minify (см. [Установка](#установка)).
+- Для записи MMR нужно играть рейтинговые матчи; после матча мод ненадолго открывает историю матчей, когда вы бездействуете в главном меню. Первый матч на новом аккаунте только задаёт начальную точку отсчёта.
+
+### Предупреждения
+
+- Мод изменяет файлы интерфейса Dota через Minify и содержит Lua- и Panorama-скрипты, которые подключаются к экранам и событиям игры (хуки). Используйте на свой страх и риск; мод не связан с Valve.
+- Мод только записывает и показывает MMR, не меняя его. Данные остаются локально в привязках клавиш Dota (`JOY1`-`JOY32`, слот геймпада 3); сетевых запросов нет. Сброс статистики — в Настройки > Show MMR.
+- Может конфликтовать с другими модами, меняющими те же файлы интерфейса. Valve может изменить главное меню в любой момент; если MMR не удаётся прочитать, обычный интерфейс не меняется.
 
 ### Установка
 
