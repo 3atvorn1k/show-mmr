@@ -79,6 +79,29 @@ python -B tests/dev_logs.py
 
 The tests use mocked UI APIs and do not launch Dota or modify real bindings.
 
+### Repository layout
+
+```text
+show-mmr/
+├── manifest.json              Minify mod manifest (must stay at root)
+├── notes.md                   Mod description shown by Minify (root)
+├── xml.json                   XML patch instructions read by Minify (root)
+├── script.py                  Minify pre-build hook (root)
+├── script_after_decompile.py  Settings and MMR-tab hook (root)
+├── files/                     Static files copied into Dota
+├── files_uncompiled/          Panorama sources compiled by Minify
+├── resources/
+│   ├── menu.xml               Settings section injected into Dota's settings
+│   └── strings.json           Localization for settings and the MMR tab
+├── docs/                      Guides and design notes
+├── tests/                     Regression tests
+├── tools/                     Optional helper scripts
+├── README.md
+└── LICENSE
+```
+
+Minify expects the root files and the `files/` and `files_uncompiled/` folders in their current places; keep them there when copying the mod folder.
+
 ### Credits and license
 
 - Original ShowMMR mod by [AveYo](https://github.com/AveYo/ShowMMR).
@@ -161,6 +184,29 @@ python -B tests/dev_logs.py
 ```
 
 Тесты используют имитацию API интерфейса, не запускают Dota и не изменяют реальные привязки.
+
+### Структура репозитория
+
+```text
+show-mmr/
+├── manifest.json              манифест мода Minify (должен оставаться в корне)
+├── notes.md                   описание мода в Minify (корень)
+├── xml.json                   инструкции XML-патча для Minify (корень)
+├── script.py                  хук Minify перед сборкой (корень)
+├── script_after_decompile.py  хук настроек и вкладки MMR (корень)
+├── files/                     статические файлы, копируемые в Dota
+├── files_uncompiled/          исходники Panorama, собираемые Minify
+├── resources/
+│   ├── menu.xml               секция настроек, встраиваемая в настройки Dota
+│   └── strings.json           переводы настроек и вкладки MMR
+├── docs/                      руководства и заметки о design
+├── tests/                     регрессионные тесты
+├── tools/                     дополнительные вспомогательные скрипты
+├── README.md
+└── LICENSE
+```
+
+Minify ожидает корневые файлы и папки `files/` и `files_uncompiled/` именно на этих местах; не перемещай их при копировании папки мода.
 
 ### Благодарности и лицензия
 

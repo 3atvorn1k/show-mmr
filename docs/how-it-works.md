@@ -85,7 +85,7 @@
   best-win streak uses the translated no-streak label, and each match row groups
   the hero with its icon and the result with its MMR change. Matches with a
   loaded Dota match ID open their native match-details page when clicked.
-- The MMR tab and its settings section are localized from `strings.json` for
+- The MMR tab and its settings section are localized from `resources/strings.json` for
   Minify's output language. Every Dota language has a table; English uses the
   script fallbacks, and `latam`/`portuguese` share Spanish/Brazilian. Hero names
   stay Dota's own native names.

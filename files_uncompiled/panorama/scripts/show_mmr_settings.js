@@ -1,7 +1,7 @@
 "use strict";
 
 // English defaults. The patch hook stores translations for Minify's output language
-// on the settings section as the showmmr_strings attribute (see strings.json).
+// on the settings section as the showmmr_strings attribute (see resources/strings.json).
 var ShowMMR_SettingsStrings = {
 	account: "Account: {0}", waiting: "waiting",
 	storage: "Storage: {0}", loading: "loading", blocked: "blocked; bindings preserved", loaded: "loaded",

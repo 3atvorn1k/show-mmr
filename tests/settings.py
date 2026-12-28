@@ -219,10 +219,10 @@ assert 's2r://panorama/scripts/show_mmr_profile_days.vjs_c' in profile_scripts
 assert 's2r://panorama/scripts/show_mmr_profile_tab.vjs_c' in profile_scripts
 
 # Every language covers every tagged label and every settings string, with the same placeholders.
-strings = json.loads((mod / 'strings.json').read_text(encoding='utf-8'))
+strings = json.loads((mod / 'resources/strings.json').read_text(encoding='utf-8'))
 script = (mod / 'files_uncompiled/panorama/scripts/show_mmr_settings.js').read_text(encoding='utf-8')
 english = dict(re.findall(r'(\w+): "([^"]*)"', script.split('var ShowMMR_SettingsStrings = {')[1].split('\n};')[0]))
-english.update(dict.fromkeys(re.findall(r'showmmr_key="(\w+)"', (mod / 'menu.xml').read_text()), ''))
+english.update(dict.fromkeys(re.findall(r'showmmr_key="(\w+)"', (mod / 'resources/menu.xml').read_text()), ''))
 english.update({
     'profile_tab': 'MMR',
     'net_title': 'TOTAL FOR 100 MATCHES',

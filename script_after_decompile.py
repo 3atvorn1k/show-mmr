@@ -34,7 +34,8 @@ def main():
     if not conditions.workshop_installed:
         return
     here = Path(__file__).parent
-    translations = json.loads((here / 'strings.json').read_text(encoding='utf-8'))
+    resources = here / 'resources'
+    translations = json.loads((resources / 'strings.json').read_text(encoding='utf-8'))
     lang = language()
     strings = translations.get(ALIASES.get(lang, lang), {})
 
@@ -56,7 +57,7 @@ def main():
         if include.get('src') == 's2r://panorama/scripts/show_mmr_settings.vjs_c':
             scripts.remove(include)
     scripts.append(ET.fromstring('<include src="s2r://panorama/scripts/show_mmr_settings.vjs_c" />'))
-    section = ET.parse(here / 'menu.xml').getroot()
+    section = ET.parse(resources / 'menu.xml').getroot()
     localize(section, strings)
     body.append(section)
     settings_tree.write(settings_path, encoding='utf-8')
