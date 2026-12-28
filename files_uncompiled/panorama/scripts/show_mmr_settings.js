@@ -170,7 +170,8 @@ var ShowMMR_SettingsUpdate = function (root) {
 			options.auto === false ? ShowMMR_T("off") : ShowMMR_SettingsCapture(data));
 		root.FindChildTraverse("ShowMMRHistory").text = ShowMMR_T("history", Object.keys(data.history || {}).length);
 		ShowMMR_SettingsResults(root, data.history || {});
-		root.FindChildTraverse("ShowMMRRefresh").enabled = usable && !!(data.IsIdle && data.IsIdle() && !data.Refreshing);
+		root.FindChildTraverse("ShowMMRRefresh").enabled = usable &&
+			!(data.IsSearching && data.IsSearching()) && !!(data.IsIdle && data.IsIdle() && !data.Refreshing);
 		root.FindChildTraverse("ShowMMRReset").enabled = usable && ShowMMR_SettingsLocked(pending);
 		var count = Object.keys(data.history || {}).length;
 		root.FindChildTraverse("ShowMMRResetStats").enabled = usable && count > 0;

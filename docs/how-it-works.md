@@ -17,9 +17,11 @@
   recover this way, but calibration and conflicting-match locks are retained.
 - Opening history is not a save acknowledgement. Interrupted automatic captures
   retry with a five-second minimum interval, up to three attempts per request.
-  A fresh idle/queue transition, rating update, or manual refresh re-arms capture.
+  A fresh post-game return to idle, rating update, or manual refresh re-arms capture.
+  Entering matchmaking never starts a capture or opens the profile; a pending capture
+  waits until the queue ends, and an already-open capture may finish.
 - Launching into an idle dashboard does not request a baseline capture or open the
-  profile. Automatic capture begins on a later game/queue transition or an explicit
+  profile. Automatic capture begins after returning from a game or on an explicit
   refresh, so the first ranked result can establish the baseline after the game.
 - After returning from a game, history that still ends at the saved baseline row
   with unchanged MMR means Dota has not published the result yet; it is not

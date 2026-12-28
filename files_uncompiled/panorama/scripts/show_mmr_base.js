@@ -146,6 +146,14 @@ var ShowMMR_IsDashboard = function () {
 	return data && data.UIState === ShowMMR_UI_DASHBOARD;
 };
 
+// Matchmaking counts as idle for an already-open capture, but must never open the profile:
+// doing that made match history flash open and closed whenever a ranked search started.
+var ShowMMR_IsSearching = function () {
+	var dashboard = $("#Dashboard");
+	var play = dashboard && dashboard.FindChildTraverse ? dashboard.FindChildTraverse("Play") : null;
+	return !!(play && play.paneltype === "DOTAPlay" && play.BHasClass("FindingMatch"));
+};
+
 var ShowMMR_IsIdle = function () {
 	var dashboard = $("#Dashboard");
 	var play = dashboard && dashboard.FindChildTraverse ? dashboard.FindChildTraverse("Play") : null;
@@ -247,7 +255,6 @@ var ShowMMR_WatchDashboard = function () {
 			ShowMMR_GameUIStateChanged(data.UIState || ShowMMR_UI_INIT, observedState);
 		}
 		var idle = ShowMMR_IsIdle();
-		var queued = !!(play && play.BHasClass("FindingMatch"));
 		var startupGrace = data.StartupGraceUntil && Date.now() < data.StartupGraceUntil;
 		if (ShowMMR_DebugEnabled && play) {
 			var nativeState = "type=" + play.paneltype + " label=" + $.Localize("{s:play_button_label}", play);
@@ -257,7 +264,7 @@ var ShowMMR_WatchDashboard = function () {
 			}
 		}
 		if (!startupGrace && idle && data.historyReady && !data.storageBlocked && !ShowMMR_PendingLocked(data.pending)) {
-			if ((!data.WasQueued && queued) || data.WasIdle === false) {
+			if (data.WasIdle === false) {
 				data.CaptureRequested = true;
 				data.CaptureAttempts = 0;
 			}
@@ -265,7 +272,6 @@ var ShowMMR_WatchDashboard = function () {
 		}
 		if (data.WasIdle !== idle) ShowMMR_Debug("base: capture_idle=" + (idle ? 1 : 0));
 		data.WasIdle = idle;
-		data.WasQueued = queued;
 		ShowMMR_WatchError = "";
 	} catch (error) {
 		if (data) {
@@ -284,7 +290,7 @@ var ShowMMR_WatchDashboard = function () {
 
 var ShowMMR_Refresh = function (force, manual) {
 	var data = ShowMMR_GetData();
-	if (!data || data.Refreshing || !ShowMMR_IsIdle()) return;
+	if (!data || data.Refreshing || ShowMMR_IsSearching() || !ShowMMR_IsIdle()) return;
 	if (!manual && data.options && data.options.auto === false) return;
 	if (!data.historyReady || data.storageBlocked || ShowMMR_PendingLocked(data.pending)) return;
 	var now = Date.now();
@@ -364,6 +370,7 @@ var ShowMMR_Init = function () {
 	if (data.Installed) return;
 	data.Installed = true;
 	data.IsIdle = ShowMMR_IsIdle;
+	data.IsSearching = ShowMMR_IsSearching;
 	data.FinishCapture = function (success) { ShowMMR_FinishCapture(data, success); };
 	data.SignalLastMatch = function (epoch) { ShowMMR_LastMatchSignal(data, epoch); };
 	data.RefreshHistory = function () { return ShowMMR_Refresh(true, true); };

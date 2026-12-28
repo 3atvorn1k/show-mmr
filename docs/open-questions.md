@@ -62,19 +62,22 @@ Panorama requires the native MMRCalibrated state, LocalUser/PageVisible, complet
 ranked rows, and a three-second stable observation. Idle requires a DOTAPlay
 panel in PlayButtonStartsSearching/FindingMatch or its native localized Play Dota
 button label (the side panel can be closed), with no in-game, connecting,
-disconnect, abandon, safe-leave, or reconnect flags. A watcher requests profile
-capture on initial readiness, queue entry, and return to idle; throttled requests
-are retained until baseline acknowledgement, not merely until opening history.
+disconnect, abandon, safe-leave, or reconnect flags. Matchmaking (FindingMatch)
+still counts as idle for an already-open capture, but a refresh never opens the
+profile while searching and entering a queue is not a capture trigger. A watcher
+requests profile capture after returning to idle from a non-idle state (such as
+after a game); throttled requests are retained until baseline acknowledgement,
+not merely until opening history.
 An interrupted owned page releases the active attempt. Retries have a five-second
-minimum interval and a three-attempt budget; idle/queue transitions, rating updates,
+minimum interval and a three-attempt budget; post-game idle returns, rating updates,
 manual refresh, and re-enabling auto capture reset the budget. Old timeout callbacks
 cannot cancel a newer attempt. It does not block accepting a match if capture is late.
 
 Leaving the dashboard for a game records an expected-result time (two minutes
 before leaving). Until capture finishes, the unchanged anchor row plus
 unchanged MMR is "waiting for match history after game", not an acknowledgement.
-Previously this ended the request, so the result waited for the next queue or
-restart. That expectation extends the budget
+Previously this ended the request, so the result waited for a later idle
+transition or restart. That expectation extends the budget
 to six attempts (5s, 5s, 15s, 30s, 60s), then clears so later re-arms can
 acknowledge normally. Any listed row at or after the expected time, including
 unranked, satisfies it. A last-match panel update for an unrecorded epoch newer

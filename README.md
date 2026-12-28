@@ -44,7 +44,7 @@ When updating, replace the entire `show-mmr` folder and patch again. Saved MMR h
 
 ### Usage
 
-Play ranked matches as usual. While you are idle on the dashboard after a match, the mod briefly opens your profile match history, reads the new MMR, and saves the result. On a new account, the first capture only sets the starting baseline; results are recorded from the next ranked match onward.
+Play ranked matches as usual. While you are idle on the dashboard after a match, the mod briefly opens your profile match history, reads the new MMR, and saves the result. The profile is not opened while matchmaking. On a new account, the first capture only sets the starting baseline; results are recorded from the next ranked match onward.
 
 Open your profile and select the **MMR** tab to see your statistics. Use **Settings > Show MMR** to check the account, storage, baseline, pending match, recording state, saved history, last result, and the last 24 hours. It also provides:
 
@@ -157,7 +157,7 @@ Show MMR — мод для Dota 2 под [Minify](https://github.com/dota2modman
 
 ### Использование
 
-Играй рейтинговые матчи как обычно. Пока ты бездействуешь в главном меню после матча, мод ненадолго открывает историю матчей профиля, читает новый MMR и сохраняет результат. На новом аккаунте первое снятие только задаёт начальную точку отсчёта; результаты записываются начиная со следующего рейтингового матча.
+Играй рейтинговые матчи как обычно. Пока ты бездействуешь в главном меню после матча, мод ненадолго открывает историю матчей профиля, читает новый MMR и сохраняет результат. Во время поиска матча профиль не открывается. На новом аккаунте первое снятие только задаёт начальную точку отсчёта; результаты записываются начиная со следующего рейтингового матча.
 
 Открой профиль и выбери вкладку **MMR**, чтобы посмотреть статистику. В **Настройки > Show MMR** отображаются аккаунт, хранилище, начальная точка, ожидающий матч, состояние записи, сохранённая история, последний результат и данные за последние 24 часа. Там же есть:
 
