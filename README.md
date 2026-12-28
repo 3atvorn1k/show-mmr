@@ -42,6 +42,7 @@ Open your profile and select the **MMR** tab to see your statistics. Use **Setti
 
 - **Refresh from history**: check for a new result now.
 - **Start new baseline**: available when a conflict or an unexplained MMR change has paused recording; clears the pause and keeps your history.
+- **Reset statistics**: click once to arm the button, then click again to confirm (arming expires after five seconds); clears saved MMR history for the account and empties the MMR tab. Settings and the current baseline stay, so the next ranked match records normally.
 - **Show MMR in match results** and **Record results automatically (briefly opens your match history)**: saved separately per account.
 
 If MMR cannot be read, the normal Dota UI is left unchanged.
@@ -146,6 +147,7 @@ Show MMR — мод для Dota 2 под [Minify](https://github.com/dota2modman
 
 - **Refresh from history** — проверить новый результат сейчас.
 - **Start new baseline** — доступно, когда запись остановлена из-за конфликта или необъяснённого изменения MMR; снимает остановку и сохраняет историю.
+- **Reset statistics** — первый клик взводит кнопку, второй подтверждает сброс (взвод снимается через пять секунд); очищает сохранённую историю MMR аккаунта и вкладку MMR. Настройки и текущая начальная точка остаются, поэтому следующий рейтинговый матч записывается как обычно.
 - **Show MMR in match results** и **Record results automatically (briefly opens your match history)** — сохраняются отдельно для каждого аккаунта.
 
 Если MMR прочитать не удаётся, стандартный интерфейс Dota остаётся без изменений.

@@ -172,6 +172,7 @@ function ShowMMR:Init(e)
 		CustomGameEventManager:RegisterListener('ShowMMR_Baseline', function(...) return self:Baseline(...) end)
 		CustomGameEventManager:RegisterListener('ShowMMR_Begin', function(...) return self:Begin(...) end)
 		CustomGameEventManager:RegisterListener('ShowMMR_ResetBaseline', function(...) return self:ResetBaseline(...) end)
+		CustomGameEventManager:RegisterListener('ShowMMR_ResetStats', function(...) return self:ResetStats(...) end)
 		CustomGameEventManager:RegisterListener('ShowMMR_Settings', function(...) return self:Settings(...) end)
 		CustomGameEventManager:RegisterListener('ShowMMR_Probe', function(_, payload)
 			if type(payload) == 'table' then
@@ -244,6 +245,17 @@ function ShowMMR:ResetBaseline(_, e)
 	print('[ShowMMR] locked baseline cleared by user reason=' .. p.reason .. ' mmr=' .. p.mmr)
 	self.pending = nil
 	self:SavePending()
+end
+
+-- Settings "Reset statistics": clear saved ranked history for this account. Settings and the
+-- current baseline stay, so the next ranked match continues from the current rating.
+function ShowMMR:ResetStats(_, e)
+	if not self:OwnEvent(e) or not next(self.data) then return end
+	local count = 0
+	for _ in pairs(self.data) do count = count + 1 end
+	self.data, self.outcomeConflict = {}, nil
+	print('[ShowMMR] history cleared by user records=' .. count)
+	self:Save()
 end
 
 function ShowMMR:Begin(_, e)

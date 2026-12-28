@@ -89,6 +89,12 @@
   Minify's output language. Every Dota language has a table; English uses the
   script fallbacks, and `latam`/`portuguese` share Spanish/Brazilian. Hero names
   stay Dota's own native names.
+- Settings > Show MMR has **Reset statistics**. The first click arms the destructive
+  action and changes the label to **Confirm reset**; the arm expires after five seconds,
+  and only a second click within that window sends the reset. Lua clears the account's
+  saved history and rewrites `JOY1`-`JOY30` empty, but keeps `JOY31` settings and the
+  current `JOY32` baseline, so the MMR tab empties and the next ranked match still
+  records from the current rating. Other accounts and blocked storage are ignored.
 - Normal matches without known stored MMR data stay unchanged.
 - Console logging is intentionally verbose while this port is being stabilized:
   search `console.log` for `[ShowMMR]`.

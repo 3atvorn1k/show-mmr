@@ -41,6 +41,8 @@ with tempfile.TemporaryDirectory() as temporary:
     assert root.find('.//*[@id="AutoAcceptSection"]') is not None
     assert len(root.findall('scripts/include')) == 1
     assert root.find('.//*[@id="ShowMMRShow"]') is not None
+    assert root.find('.//*[@id="ShowMMRResetStats"]') is not None
+    assert root.find('.//*[@id="ShowMMRResetStatsLabel"]').get('text') == 'Reset statistics'
     assert root.find('.//*[@id="ShowMMRNet100"]') is None
     section = root.find('.//*[@id="ShowMMRSettingsSection"]')
     assert 'showmmr_strings' not in section.attrib and not any('showmmr_key' in e.attrib for e in section.iter())
@@ -154,6 +156,8 @@ with tempfile.TemporaryDirectory() as temporary:
     hook.main()
     section = ET.parse(target).getroot().find('.//*[@id="ShowMMRSettingsSection"]')
     assert section.find('.//*[@id="ShowMMRAuto"]').get('text').startswith('Registrar resultados')
+    assert section.find('.//*[@id="ShowMMRResetStatsLabel"]').get('text') == 'Restablecer estadísticas'
+    assert json.loads(section.get('showmmr_strings'))['reset_stats_confirm'] == 'Confirmar restablecimiento'
     assert section.find('.//*[@id="ShowMMRNet100"]') is None
     assert json.loads(section.get('showmmr_strings'))['idle'] == 'inactivo'
     profile_page = ET.parse(profile).getroot().find('.//DOTAProfileHeroStatsPage')

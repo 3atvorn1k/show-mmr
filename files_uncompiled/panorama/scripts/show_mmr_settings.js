@@ -18,7 +18,8 @@ var ShowMMR_SettingsStrings = {
 	history: "History: {0} saved matches (keeps the newest 600)",
 	last: "Last result: {0}", last_value: "{0} -> {1} ({2})",
 	age_min: "{0} min ago", age_hours: "{0} h ago", age_days: "{0} days ago",
-	day: "Last 24 hours: {0}", day_value: "{0} ({1}W {2}L)", day_none: "no recorded ranked results"
+	day: "Last 24 hours: {0}", day_value: "{0} ({1}W {2}L)", day_none: "no recorded ranked results",
+	reset_stats: "Reset statistics", reset_stats_confirm: "Confirm reset"
 };
 
 var ShowMMR_T = function (key) {
@@ -70,6 +71,38 @@ var ShowMMR_SettingsRefresh = function () {
 var ShowMMR_SettingsResetBaseline = function () {
 	var data = ShowMMR_SettingsData();
 	if (data && data.ResetBaseline) data.ResetBaseline();
+};
+
+var ShowMMR_SettingsResetStatsLabel = function (root, confirm) {
+	var label = root.FindChildTraverse("ShowMMRResetStatsLabel");
+	if (label) label.text = ShowMMR_T(confirm ? "reset_stats_confirm" : "reset_stats");
+};
+
+var ShowMMR_SettingsDisarmResetStats = function (root) {
+	if (!root._showMMRResetStats) return;
+	root._showMMRResetStats = null;
+	ShowMMR_SettingsResetStatsLabel(root, false);
+};
+
+// Clearing saved history is destructive, so the first click only arms the button.
+var ShowMMR_SettingsResetStats = function () {
+	var data = ShowMMR_SettingsData(), root = ShowMMR_SettingsRoot();
+	if (!data || !root || !data.historyReady || data.storageBlocked) return;
+	var count = Object.keys(data.history || {}).length;
+	if (!count) return;
+	var armed = root._showMMRResetStats;
+	if (!armed || armed.count !== count) {
+		var token = root._showMMRResetStatsToken = (root._showMMRResetStatsToken || 0) + 1;
+		root._showMMRResetStats = {count: count, token: token};
+		ShowMMR_SettingsResetStatsLabel(root, true);
+		$.Schedule(5.0, function () {
+			if (root._showMMRResetStats && root._showMMRResetStats.token === token)
+				ShowMMR_SettingsDisarmResetStats(root);
+		});
+		return;
+	}
+	ShowMMR_SettingsDisarmResetStats(root);
+	if (data.ResetStats) data.ResetStats();
 };
 
 // A locked baseline (conflict or rating change) stops recording until it is replaced.
@@ -139,6 +172,11 @@ var ShowMMR_SettingsUpdate = function (root) {
 		ShowMMR_SettingsResults(root, data.history || {});
 		root.FindChildTraverse("ShowMMRRefresh").enabled = usable && !!(data.IsIdle && data.IsIdle() && !data.Refreshing);
 		root.FindChildTraverse("ShowMMRReset").enabled = usable && ShowMMR_SettingsLocked(pending);
+		var count = Object.keys(data.history || {}).length;
+		root.FindChildTraverse("ShowMMRResetStats").enabled = usable && count > 0;
+		if (root._showMMRResetStats && (!usable || root._showMMRResetStats.count !== count))
+			ShowMMR_SettingsDisarmResetStats(root);
+		else ShowMMR_SettingsResetStatsLabel(root, !!root._showMMRResetStats);
 		root.FindChildTraverse("ShowMMRShow").checked = options.show !== false;
 		root.FindChildTraverse("ShowMMRAuto").checked = options.auto !== false;
 	}

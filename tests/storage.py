@@ -300,6 +300,26 @@ lua.execute('''
     assert(ShowMMR.pending.phase==1 and ShowMMR.pending.mmr==5400, 'fresh baseline after unlock')
     ShowMMR:ResetBaseline(nil, {user='996'})
     assert(ShowMMR.pending.phase==1, 'a healthy baseline is never cleared')
+
+    -- Settings "Reset statistics" clears only the owner's saved history.
+    local kept_options, kept_marker = ShowMMR.options, ShowMMR:Marker()
+    commands = {}
+    ShowMMR:ResetStats(nil, {user='997'})
+    assert(#commands==0, 'another account cannot clear history')
+    ShowMMR:ResetStats(nil, {user='996'})
+    assert(next(ShowMMR.data)==nil and nettables.state.count==0 and nettables.state.pages==0,
+        'reset clears saved history and net-table pages')
+    assert(ShowMMR.options==kept_options and ShowMMR.options.show==1 and ShowMMR.options.auto==1,
+        'reset keeps settings')
+    assert(ShowMMR:Marker()==kept_marker and ShowMMR.pending.phase==1, 'reset keeps the current baseline')
+    assert(#commands==33 and commands[1]=='bindss 3 JOY1 "";' and commands[30]=='bindss 3 JOY30 "";'
+        and commands[31]=='bindss 3 JOY31 "showmmr_settings:1:1";'
+        and commands[32]=='bindss 3 JOY32 "' .. kept_marker .. '";'
+        and commands[33]:match('^writekeybindings'),
+        'reset clears all history pages and keeps settings and marker')
+    commands = {}
+    ShowMMR:ResetStats(nil, {user='996'})
+    assert(#commands==0, 'empty history needs no reset write')
 ''')
 
 # Exercise the patch hook against a fake Minify output folder.

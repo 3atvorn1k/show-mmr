@@ -210,6 +210,16 @@ var ShowMMR_ResetBaseline = function (data) {
 	return true;
 };
 
+// Settings button: clear saved history for this account while keeping settings and the baseline.
+var ShowMMR_ResetStats = function (data) {
+	if (!data || !data.historyReady || data.storageBlocked) return false;
+	if (!data.history || !Object.keys(data.history).length) return false;
+	if (typeof GameEvents === "undefined" || !GameEvents.SendCustomGameEventToServer) return false;
+	GameEvents.SendCustomGameEventToServer("ShowMMR_ResetStats", {user: data.user});
+	ShowMMR_Debug("base: statistics reset requested");
+	return true;
+};
+
 // Settings: Lua saves them per account in JOY31 and echoes them back in the snapshot.
 var ShowMMR_SaveSettings = function (data) {
 	var options = data.options || {};
@@ -358,6 +368,7 @@ var ShowMMR_Init = function () {
 	data.SignalLastMatch = function (epoch) { ShowMMR_LastMatchSignal(data, epoch); };
 	data.RefreshHistory = function () { return ShowMMR_Refresh(true, true); };
 	data.ResetBaseline = function () { return ShowMMR_ResetBaseline(data); };
+	data.ResetStats = function () { return ShowMMR_ResetStats(data); };
 	data.SaveSettings = function () { return ShowMMR_SaveSettings(data); };
 	data.StartupGraceUntil = Date.now() + 120000;
 	ShowMMR_Debug("base: loaded");
